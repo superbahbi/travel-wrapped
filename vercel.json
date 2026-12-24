@@ -2,5 +2,6 @@
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist/public",
   "framework": "vite",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "ignoreCommand": "b=\"${VERCEL_GIT_PREVIOUS_SHA:-}\"; [ -n \"$b\" ] || exit 1; { git cat-file -e \"$b^{commit}\" 2>/dev/null || git fetch --quiet --depth=1 origin \"$b\" 2>/dev/null; } || exit 1; git diff --quiet \"$b\" HEAD -- :/client :/patches :/components.json :/package.json :/pnpm-lock.yaml :/tsconfig.json :/tsconfig.node.json :/template.json :/vite.config.ts :/vercel.json || exit 1"
 }
